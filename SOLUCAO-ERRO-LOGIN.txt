@@ -1,0 +1,147 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║  ⚠️  SOLUÇÃO RÁPIDA - "USUÁRIO OU SENHA INVÁLIDOS"                    ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+O PROBLEMA:
+───────────────────────────────────────────────────────────────────────
+Você está recebendo erro de "usuário ou senha inválidos" mesmo usando
+dados corretos do SGP.
+
+
+CAUSA MAIS COMUM:
+───────────────────────────────────────────────────────────────────────
+A URL da API está incorreta no arquivo config.php
+
+
+SOLUÇÃO (SIGA OS PASSOS):
+───────────────────────────────────────────────────────────────────────
+
+1️⃣ IDENTIFIQUE A URL DO SEU SGP
+   
+   Exemplo: https://volprovedor.sgp.tsmx.com.br/
+                    ^^^^^^^^^^^
+                    (seu domínio)
+
+
+2️⃣ ABRA O ARQUIVO: config.php
+
+
+3️⃣ LOCALIZE A LINHA:
+   
+   define('SGP_API_URL', 'https://volprovedor.sgp.tsmx.com.br/api');
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         ISTO DEVE BATER COM SEU DOMÍNIO!
+
+
+4️⃣ SUBSTITUA PELO SEU DOMÍNIO:
+   
+   Se seu SGP é: https://SEUDOMINIO.sgp.tsmx.com.br/
+   
+   Então use: define('SGP_API_URL', 'https://SEUDOMINIO.sgp.tsmx.com.br/api');
+                                              ^^^^^^^^^
+
+
+5️⃣ SALVE O ARQUIVO
+
+
+6️⃣ TESTE A CONEXÃO:
+   
+   Acesse: debug_api.php
+   
+   Este arquivo vai:
+   ✓ Mostrar a URL configurada
+   ✓ Testar a conectividade
+   ✓ Testar a autenticação
+   ✓ Mostrar as respostas detalhadas
+
+
+OUTRAS VERIFICAÇÕES:
+───────────────────────────────────────────────────────────────────────
+
+✓ NO SGP, vá em: Contrato → Dados da Central do Assinante
+  
+  Verifique se está preenchido:
+  - CPF/CNPJ: 12345678900 (só números)
+  - Senha: 123456 (exemplo)
+
+
+✓ USE OS MESMOS DADOS para testar no portal
+
+
+✓ O CPF deve ser digitado SEM pontos e traços
+  Certo: 12345678900
+  Errado: 123.456.789-00 (vai funcionar mas internamente remove os pontos)
+
+
+ARQUIVOS PARA DEBUG:
+───────────────────────────────────────────────────────────────────────
+
+debug_api.php       → Teste completo da API (COMECE POR AQUI!)
+verificar_sgp.php   → Teste de autenticação simples
+teste.php           → Teste de instalação geral
+
+
+URLS DA API POR SISTEMA:
+───────────────────────────────────────────────────────────────────────
+
+Se seu SGP é:
+https://seudominio.sgp.tsmx.com.br/
+
+A API é:
+https://seudominio.sgp.tsmx.com.br/api
+
+(Apenas adicione /api no final da URL base)
+
+
+ENDPOINTS USADOS:
+───────────────────────────────────────────────────────────────────────
+
+/api/central/contrato/listar    → Lista contratos
+/api/central/titulo/listar      → Lista faturas
+/api/central/titulo/segunda-via → Boletos
+
+
+EXEMPLO DE CONFIGURAÇÃO CORRETA:
+───────────────────────────────────────────────────────────────────────
+
+Para: https://volprovedor.sgp.tsmx.com.br/
+
+Em config.php:
+define('SGP_API_URL', 'https://volprovedor.sgp.tsmx.com.br/api');
+
+
+AINDA NÃO FUNCIONOU?
+───────────────────────────────────────────────────────────────────────
+
+1. Acesse: debug_api.php
+2. Preencha CPF e Senha
+3. Clique em "Testar Autenticação"
+4. Copie a mensagem de erro completa
+5. Verifique:
+   - Código HTTP (deve ser 200)
+   - Mensagem de erro no JSON
+   - Se o servidor respondeu
+
+
+CÓDIGOS DE ERRO COMUNS:
+───────────────────────────────────────────────────────────────────────
+
+401 → Credenciais inválidas (CPF ou senha errados)
+404 → Endpoint não encontrado (URL da API errada)
+500 → Erro no servidor SGP
+0   → Servidor não respondeu (URL errada ou sem internet)
+
+
+CHECKLIST FINAL:
+───────────────────────────────────────────────────────────────────────
+
+□ URL da API em config.php está correta
+□ Dados da Central preenchidos no SGP
+□ CPF tem 11 dígitos (só números)
+□ Senha está correta
+□ Testei em debug_api.php
+□ Servidor tem acesso à internet
+□ cURL está habilitado no PHP
+
+
+═══════════════════════════════════════════════════════════════════════

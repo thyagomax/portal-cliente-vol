@@ -1,0 +1,843 @@
+/* ========================================
+   Portal do Cliente - Design Moderno
+   Baseado em interface com cards e ações rápidas
+   ======================================== */
+
+:root {
+    --primary-blue: #3b82f6;
+    --primary-purple: #6366f1;
+    --primary-dark: #4f46e5;
+    --bg-light: #f5f7fa;
+    --bg-white: #ffffff;
+    --text-dark: #1e293b;
+    --text-gray: #64748b;
+    --border-light: #e2e8f0;
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --status-open: #3b82f6;
+    --status-paid: #10b981;
+    --radius: 16px;
+    --radius-sm: 12px;
+}
+
+/* Body Moderno */
+body.painel-modern {
+    background: var(--bg-light);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Header Simplificado */
+.header-modern {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    padding: 18px 0;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07);
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e7eef8;
+}
+
+.header-modern .container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 0 12px;
+}
+
+.header-modern .header-content {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.header-modern .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-modern .header-status-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.header-modern .header-greeting {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.header-modern .header-status-line {
+    display: flex;
+    font-size: 11px;
+    color: var(--text-dark);
+    align-items: center;
+    gap: 5px;
+    line-height: 1.2;
+    padding: 4px 10px;
+    border-radius: 999px;
+    width: fit-content;
+    border: 1px solid transparent;
+}
+
+.header-modern .header-status-line strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.header-modern .header-status-line .fa-wifi {
+    color: #10b981;
+    font-size: 11px;
+}
+
+.header-modern .status-wifi-icon {
+    color: #10b981 !important;
+}
+
+.header-modern .status-login-pill {
+    background: #ecfdf5;
+    border-color: #bbf7d0;
+}
+
+.header-modern .status-login-pill.status-online {
+    background: #ecfdf5;
+    border-color: #bbf7d0;
+}
+
+.header-modern .status-login-pill.status-online .status-wifi-icon {
+    color: #10b981 !important;
+}
+
+.header-modern .status-login-pill.status-online .status-login-value {
+    color: #10b981;
+    font-weight: 700;
+}
+
+.header-modern .status-login-pill.status-offline {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.header-modern .status-login-pill.status-offline .status-wifi-icon {
+    color: #ef4444 !important;
+}
+
+.header-modern .status-login-pill.status-offline .status-login-value {
+    color: #ef4444;
+    font-weight: 700;
+}
+
+.header-modern .status-login-pill .status-login-value {
+    color: #10b981;
+    font-weight: 700;
+}
+
+.header-modern .status-contrato-pill {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.header-modern .status-contrato-pill.status-ativo {
+    background: #ecfdf5;
+    border-color: #bbf7d0;
+}
+
+.header-modern .status-contrato-pill.status-ativo .status-contrato-value {
+    color: #10b981;
+    font-weight: 700;
+}
+
+.header-modern .status-contrato-pill.status-suspenso {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.header-modern .status-contrato-pill.status-suspenso .status-contrato-value {
+    color: #ef4444;
+    font-weight: 700;
+}
+
+.header-modern .status-contrato-pill.status-cancelado {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.header-modern .status-contrato-pill.status-cancelado .status-contrato-value {
+    color: #f59e0b;
+    font-weight: 700;
+}
+
+.header-modern .status-plano-pill {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.header-modern .status-plano-pill .status-plano-value {
+    color: #1e40af;
+    font-weight: 700;
+}
+
+.header-modern .logo-img {
+    height: 40px;
+    width: auto;
+}
+
+.header-modern .logo-text {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.header-modern .user-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-light);
+    padding: 8px 16px;
+    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+}
+
+.header-modern .user-badge i {
+    font-size: 20px;
+    color: var(--text-gray);
+}
+
+.header-modern .user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* Container Principal */
+.main-modern {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 100px 16px;
+}
+
+/* Abas de Planos */
+.plan-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.plan-tab {
+    flex: 1;
+    padding: 12px;
+    background: var(--bg-white);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-gray);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+.plan-tab.active {
+    background: var(--text-dark);
+    color: var(--bg-white);
+    border-color: var(--text-dark);
+}
+
+.plan-tab:hover:not(.active) {
+    border-color: var(--text-dark);
+}
+
+/* Número do Contrato */
+.contract-number {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contract-number strong {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+/* Card Base */
+.card-modern {
+    background: var(--bg-white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.card-modern:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* Card de Fatura */
+.invoice-card {
+    position: relative;
+}
+
+.invoice-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.invoice-icon {
+    width: 48px;
+    height: 48px;
+    background: #eff6ff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--primary-blue);
+}
+
+.invoice-title {
+    flex: 1;
+}
+
+.invoice-title h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.invoice-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.invoice-status.status-open {
+    background: #eff6ff;
+    color: var(--status-open);
+}
+
+.invoice-status.status-paid {
+    background: #d1fae5;
+    color: var(--status-paid);
+}
+
+.invoice-status i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.invoice-details {
+    margin: 20px 0;
+}
+
+.invoice-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.invoice-label {
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+.invoice-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.invoice-value.highlight {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.invoice-actions {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-modern {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-modern i {
+    font-size: 16px;
+}
+
+.btn-primary-modern {
+    background: var(--text-dark);
+    color: white;
+}
+
+.btn-primary-modern:hover {
+    background: #0f172a;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary-modern {
+    background: var(--bg-light);
+    color: var(--text-dark);
+    border: 2px solid var(--border-light);
+}
+
+.btn-secondary-modern:hover {
+    background: white;
+    border-color: var(--text-dark);
+}
+
+/* Seção de Ações Rápidas */
+.quick-actions-section {
+    margin-top: 32px;
+}
+
+.section-title-modern {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.quick-action-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-sm);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-card);
+    text-decoration: none;
+    color: var(--text-dark);
+}
+
+.quick-action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.quick-action-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    transition: all 0.3s ease;
+}
+
+.quick-action-card:nth-child(1) .quick-action-icon {
+    background: #eff6ff;
+    color: var(--primary-blue);
+}
+
+.quick-action-card:nth-child(2) .quick-action-icon {
+    background: #f0f4ff;
+    color: var(--primary-purple);
+}
+
+.quick-action-card:nth-child(3) .quick-action-icon {
+    background: #f0fdf4;
+    color: #10b981;
+}
+
+.quick-action-card:nth-child(4) .quick-action-icon {
+    background: #fef9e7;
+    color: #f59e0b;
+}
+
+.quick-action-card:hover .quick-action-icon {
+    transform: scale(1.1);
+}
+
+.quick-action-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.3;
+}
+
+/* Cards de Contrato */
+.contratos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.contratos-grid form {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.contrato-card {
+    background: var(--bg-white);
+    border: none;
+    outline: none;
+    border-radius: var(--radius-sm);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-card);
+    text-decoration: none;
+    color: var(--text-dark);
+    width: 100%;
+    font-family: inherit;
+}
+
+.contrato-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.contrato-card-ativo {
+    background: #eff6ff;
+}
+
+.contrato-card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    background: #eff6ff;
+    color: var(--primary-blue);
+    transition: all 0.3s ease;
+}
+
+.contrato-card:hover .contrato-card-icon {
+    transform: scale(1.1);
+}
+
+.contrato-card-info {
+    flex: 1;
+    width: 100%;
+}
+
+.contrato-card-numero {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.contrato-card-plano {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-gray);
+    line-height: 1.3;
+}
+
+.contrato-card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #10b981;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.contrato-card-badge i {
+    font-size: 10px;
+}
+
+/* Menu Inferior Fixo */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-white);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    z-index: 1000;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: var(--text-gray);
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 12px;
+}
+
+.nav-item i {
+    font-size: 24px;
+}
+
+.nav-item.active {
+    color: var(--primary-blue);
+    background: #eff6ff;
+}
+
+.nav-item:hover {
+    color: var(--primary-blue);
+}
+
+/* Status Badge */
+.status-badge-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge-modern.status-active {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.status-badge-modern.status-blocked {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.status-badge-modern.status-online {
+    background: #dbeafe;
+    color: #0284c7;
+}
+
+.status-badge-modern i {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-modern {
+        padding: 14px 0;
+    }
+
+    .header-modern .container {
+        padding: 0 10px;
+    }
+
+    .header-modern .header-content {
+        gap: 8px;
+    }
+
+    .header-modern .logo-container {
+        gap: 8px;
+    }
+
+    .header-modern .header-greeting {
+        font-size: 11px;
+    }
+
+    .header-modern .header-status-line {
+        font-size: 10px;
+        padding: 3px 8px;
+    }
+
+    .header-modern .user-badge {
+        padding: 6px 12px;
+        gap: 8px;
+    }
+
+    .main-modern {
+        max-width: 100%;
+        padding: 0 12px 100px 12px;
+    }
+    
+    .card-modern {
+        padding: 20px;
+        border-radius: var(--radius-sm);
+    }
+    
+    .quick-actions-grid {
+        gap: 10px;
+    }
+    
+    .quick-action-card {
+        padding: 20px 12px;
+    }
+    
+    .contratos-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .contrato-card {
+        padding: 14px;
+    }
+}
+
+/* Animações */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes wifiPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.card-modern,
+.quick-action-card {
+    animation: fadeInUp 0.5s ease;
+}
+
+.wifi-pulse {
+    animation: wifiPulse 2s ease-in-out infinite;
+}
+
+/* Empty State */
+.empty-state-modern {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.empty-state-modern i {
+    font-size: 48px;
+    color: var(--text-gray);
+    margin-bottom: 16px;
+}
+
+.empty-state-modern h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.empty-state-modern p {
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+/* Dados do Cliente - Card Compacto */
+.client-info-compact {
+    background: var(--bg-light);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.client-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.client-info-row:not(:last-child) {
+    border-bottom: 1px solid var(--border-light);
+}
+
+.client-info-label {
+    font-size: 12px;
+    color: var(--text-gray);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.client-info-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* Tabs Simplificadas */
+.tabs-modern {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    background: var(--bg-light);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+}
+
+.tab-modern {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-gray);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    background: transparent;
+}
+
+.tab-modern.active {
+    background: var(--bg-white);
+    color: var(--text-dark);
+    box-shadow: var(--shadow-card);
+}

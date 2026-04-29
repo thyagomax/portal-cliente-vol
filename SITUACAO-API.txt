@@ -1,0 +1,185 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║  ⚠️  SITUAÇÃO ATUAL - API SGP NÃO DISPONÍVEL                          ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+DIAGNÓSTICO:
+───────────────────────────────────────────────────────────────────────
+Após testes extensivos, descobrimos que:
+
+❌ Todos os endpoints testados retornam HTTP 404 ou 302
+❌ A API pública com autenticação CPF/Senha não está acessível
+❌ Isso significa que a API pode não estar habilitada no seu SGP
+
+
+POSSÍVEIS CAUSAS:
+───────────────────────────────────────────────────────────────────────
+
+1. SEU PLANO NÃO INCLUI API
+   → Nem todos os planos do SGP incluem acesso à API pública
+   → Pode ser necessário upgrade ou contratação adicional
+
+2. API DESABILITADA
+   → A API pode estar desabilitada no painel administrativo
+   → Precisa habilitar em: Administração → Integrações → API
+
+3. MÉTODO DE AUTENTICAÇÃO DIFERENTE
+   → Pode requerer Token/App ao invés de CPF/Senha
+   → Token/App deve ser criado em: Administração → Integrações → Tokens
+
+4. VERSÃO DO SGP
+   → Versões mais antigas podem não ter API
+   → Ou ter endpoints diferentes
+
+
+SOLUÇÕES ALTERNATIVAS:
+───────────────────────────────────────────────────────────────────────
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ OPÇÃO 1: CONTATAR SUPORTE TSMX (RECOMENDADO)                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+Entre em contato com a TSMX e pergunte:
+
+✓ "Meu plano inclui acesso à API?"
+✓ "Como habilitar a API no meu SGP?"
+✓ "Qual o endpoint correto para autenticação de clientes?"
+✓ "Preciso criar Token/App ou posso usar CPF/Senha?"
+✓ "Tem documentação específica para meu SGP?"
+
+Contatos TSMX:
+  Site: https://www.tsmx.net.br/
+  Suporte: Veja no painel do SGP
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ OPÇÃO 2: USAR CENTRAL DO ASSINANTE EXISTENTE                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+O SGP já tem um portal nativo para clientes!
+
+URL provável: https://volprovedor.sgp.tsmx.com.br/central/
+
+Clientes podem acessar com:
+  Login: zionildo (conforme print que você enviou)
+  Senha: REDACTED_SGP_DEFAULT_PASSWORD
+
+Vantagens:
+  ✓ Já está funcionando
+  ✓ Mantido pela TSMX
+  ✓ Todas as funcionalidades
+  ✓ Sem precisar desenvolver
+
+Desvantagens:
+  ✗ Layout padrão (não personalizado)
+  ✗ URL com marca TSMX
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ OPÇÃO 3: INTEGRAÇÃO VIA TOKEN/APP                                  │
+└─────────────────────────────────────────────────────────────────────┘
+
+Se a API estiver disponível com Token/App:
+
+1. No SGP, vá em: Administração → Integrações → Tokens
+2. Crie um novo Token
+3. Anote o Token e o App gerados
+4. Use este método ao invés de CPF/Senha
+
+Modificações necessárias no código:
+  - Trocar autenticação de CPF/Senha para Token/App
+  - Usar endpoint /api/ura/consultacliente/
+  - Passar token e app no body da requisição
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ OPÇÃO 4: ACESSO DIRETO AO BANCO DE DADOS                           │
+└─────────────────────────────────────────────────────────────────────┘
+
+Se você tem acesso ao banco de dados do SGP:
+
+⚠️ ATENÇÃO: Consulte a TSMX antes! Pode violar termos de uso.
+
+Você poderia:
+  1. Conectar diretamente no banco MySQL/PostgreSQL
+  2. Fazer queries nas tabelas de clientes
+  3. Exibir os dados no portal customizado
+
+Riscos:
+  ✗ Pode violar contrato com TSMX
+  ✗ Dados podem mudar sem aviso
+  ✗ Problemas de segurança
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ OPÇÃO 5: SISTEMA HÍBRIDO (IFRAME)                                  │
+└─────────────────────────────────────────────────────────────────────┘
+
+Criar um portal com sua marca que:
+  1. Faz login automático na Central do Assinante
+  2. Exibe o conteúdo em iframe
+  3. Mantém sua identidade visual ao redor
+
+Vantagens:
+  ✓ Usa sistema oficial do SGP
+  ✓ Sua marca/logo
+  ✓ Funciona imediatamente
+
+Desvantagens:
+  ✗ Menos controle sobre layout interno
+  ✗ Pode ter problemas com CORS/X-Frame
+
+
+PRÓXIMOS PASSOS RECOMENDADOS:
+───────────────────────────────────────────────────────────────────────
+
+1️⃣ IMEDIATO:
+   Entre em contato com suporte TSMX
+   Pergunte sobre disponibilidade da API
+   Solicite documentação específica
+
+2️⃣ CURTO PRAZO:
+   Se API não disponível: Use Central nativa do SGP
+   Customize apenas com seu logo/domínio
+
+3️⃣ MÉDIO PRAZO:
+   Se conseguir Token/App: Adapte o código
+   Ou aguarde API ser habilitada no seu plano
+
+
+ARQUIVOS ÚTEIS PARA DEBUG:
+───────────────────────────────────────────────────────────────────────
+
+✓ investigar_api.php       → Análise detalhada (ABRA ESTE!)
+✓ descobrir_endpoint.php   → Teste de endpoints
+✓ debug_api.php           → Debug de conectividade  
+✓ verificar_sgp.php       → Teste de autenticação
+
+
+CONTATO TSMX:
+───────────────────────────────────────────────────────────────────────
+
+Pergunte especificamente:
+
+"Olá, tenho um SGP em:
+https://volprovedor.sgp.tsmx.com.br/
+
+Gostaria de integrar com a API para criar um portal customizado 
+para meus clientes. 
+
+Meu plano inclui acesso à API pública?
+Qual o endpoint correto para listar contratos de clientes?
+Qual método de autenticação devo usar?
+
+Testei /api/central/contrato/listar mas retorna 404.
+
+Podem me orientar?"
+
+
+═══════════════════════════════════════════════════════════════════════
+
+CONCLUSÃO: 
+
+A API como documentada não está disponível no seu SGP.
+Use a Central nativa ou entre em contato com TSMX para habilitar.
+
+═══════════════════════════════════════════════════════════════════════

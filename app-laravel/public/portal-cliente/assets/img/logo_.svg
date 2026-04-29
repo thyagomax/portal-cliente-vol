@@ -1,0 +1,13 @@
+<svg width="200" height="60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="200" height="60" fill="#3b82f6" rx="8"/>
+  
+  <!-- Icon -->
+  <circle cx="30" cy="30" r="15" fill="#ffffff" opacity="0.2"/>
+  <circle cx="30" cy="30" r="10" fill="#ffffff"/>
+  
+  <!-- Text -->
+  <text x="55" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff">
+    PROVEDOR
+  </text>
+</svg>

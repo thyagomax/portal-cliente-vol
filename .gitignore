@@ -1,0 +1,19 @@
+# Segredos e configuracoes locais
+.env
+.env.*
+!.env.example
+
+# Dados operacionais e restauracoes locais
+data/
+backups/
+
+# Logs e temporarios
+*.log
+*.tmp
+*.temp
+
+# Arquivos de sistema/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

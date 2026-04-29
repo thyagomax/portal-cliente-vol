@@ -1,0 +1,218 @@
+═══════════════════════════════════════════════════════════════════════
+  PORTAL DO CLIENTE - SGP API
+  Sistema de Autoatendimento para Provedores de Internet
+═══════════════════════════════════════════════════════════════════════
+
+📋 O QUE É ESTE SISTEMA?
+────────────────────────────────────────────────────────────────────────
+Portal web onde seus clientes podem:
+  ✓ Fazer login com CPF + Senha
+  ✓ Ver todos os seus dados cadastrais
+  ✓ Consultar informações do contrato
+  ✓ Visualizar faturas em aberto
+  ✓ Baixar segunda via de boletos
+  ✓ Tudo 100% integrado com a API do SGP (TSMX)
+
+
+🚀 INÍCIO RÁPIDO (5 MINUTOS)
+────────────────────────────────────────────────────────────────────────
+
+1. ACESSE O INSTALADOR
+   └─ Abra no navegador: instalador.php
+
+2. OU SIGA MANUALMENTE:
+   
+   a) Teste a instalação:
+      └─ Abra: teste.php
+   
+   b) Configure o sistema:
+      └─ Edite: config.php
+      └─ Mude: PROVEDOR_NOME
+   
+   c) Adicione sua logo:
+      └─ Coloque em: assets/img/logo.png (ou .svg)
+      └─ Tamanho: 200x60 pixels
+   
+   d) Configure clientes no SGP:
+      └─ Acesse o contrato no SGP
+      └─ Vá em "Dados da Central do Assinante"
+      └─ Configure CPF/CNPJ e Senha
+   
+   e) Teste o login:
+      └─ Acesse: index.php
+      └─ Use o CPF e senha configurados
+
+
+📁 ESTRUTURA DE ARQUIVOS
+────────────────────────────────────────────────────────────────────────
+portal-cliente/
+├─ 📄 index.php          → Página de login
+├─ 📄 painel.php         → Painel do cliente
+├─ 📄 boleto.php         → Visualização de boletos
+├─ 📄 logout.php         → Logout
+├─ 📄 config.php         → ⚙️ CONFIGURAÇÕES
+├─ 📄 api_sgp.php        → Integração com API
+├─ 📄 demo.php           → Demonstração visual
+├─ 📄 teste.php          → Teste de instalação
+├─ 📄 instalador.php     → Instalador interativo
+├─ 📄 .htaccess          → Segurança Apache
+├─ 📄 README.md          → Documentação completa
+├─ 📄 INICIO-RAPIDO.md   → Guia rápido
+├─ 📄 API-DOCS.md        → Documentação da API
+└─ 📁 assets/
+   ├─ 📁 css/
+   │  └─ style.css       → Estilos
+   ├─ 📁 js/
+   │  └─ script.js       → Scripts
+   └─ 📁 img/
+      └─ logo.svg        → Logo padrão (substitua!)
+
+
+🔧 REQUISITOS DO SERVIDOR
+────────────────────────────────────────────────────────────────────────
+✓ PHP 7.4 ou superior
+✓ Extensão cURL habilitada
+✓ Servidor web (Apache, Nginx, etc)
+✓ Conexão com internet (para acessar API SGP)
+✓ Certificado SSL (recomendado para produção)
+
+
+🔐 CONFIGURAÇÃO NO SGP
+────────────────────────────────────────────────────────────────────────
+Para CADA cliente que vai usar o portal:
+
+1. Abra o SGP
+2. Vá no menu Contratos
+3. Abra o contrato do cliente
+4. Role até o final da página
+5. Procure por "Dados da Central do Assinante"
+6. Preencha:
+   └─ CPF/CNPJ: (CPF do cliente sem pontos/traços)
+   └─ Senha: (crie uma senha, ex: 123456)
+7. Salve as alterações
+
+PRONTO! O cliente já pode acessar o portal.
+
+
+🎨 PERSONALIZAÇÃO
+────────────────────────────────────────────────────────────────────────
+
+MUDAR NOME DO PROVEDOR:
+  └─ Edite: config.php
+  └─ Linha: define('PROVEDOR_NOME', 'SEU NOME');
+
+ADICIONAR LOGO:
+  └─ Substitua: assets/img/logo.svg ou logo.png
+  └─ Tamanho: 200x60 pixels (recomendado)
+
+MUDAR CORES:
+  └─ Edite: assets/css/style.css
+  └─ Procure por: :root { --primary-color: ...
+
+
+🔗 LINKS IMPORTANTES
+────────────────────────────────────────────────────────────────────────
+  Portal:        index.php
+  Demonstração:  demo.php
+  Instalador:    instalador.php
+  Teste:         teste.php
+  
+  API SGP:       https://api.sgp.net.br
+  Documentação:  https://bookstack.sgp.net.br
+  TSMX Site:     https://www.tsmx.net.br
+
+
+📞 COMO FUNCIONA PARA O CLIENTE?
+────────────────────────────────────────────────────────────────────────
+1. Cliente acessa o portal no navegador
+2. Digita o CPF dele (só números ou com máscara)
+3. Digita a senha da Central do Assinante
+4. Vê todas as informações:
+   - Dados pessoais
+   - Endereço
+   - Plano contratado
+   - Status do contrato
+   - Faturas (pagas e pendentes)
+   - Boletos para imprimir
+
+
+❓ PROBLEMAS COMUNS
+────────────────────────────────────────────────────────────────────────
+
+"CPF ou senha incorretos"
+  → Verifique se o cliente tem senha configurada no SGP
+  → Confirme que está usando a senha da "Central do Assinante"
+  → Digite apenas números no CPF (ou use a máscara automática)
+
+"Erro ao conectar"
+  → Verifique se o cURL está habilitado no PHP
+  → Confirme que o servidor tem acesso à internet
+  → Teste em: teste.php
+
+"Logo não aparece"
+  → Verifique se o arquivo existe em assets/img/
+  → Confirme o nome do arquivo (logo.png ou logo.svg)
+  → Dê permissão de leitura ao arquivo
+  → Limpe o cache do navegador (Ctrl + F5)
+
+
+🔒 SEGURANÇA
+────────────────────────────────────────────────────────────────────────
+✓ Use HTTPS em produção (certificado SSL)
+✓ Mantenha o PHP atualizado
+✓ Arquivo .htaccess já configurado
+✓ Sessões PHP seguras
+✓ Validação de todos os inputs
+✓ Comunicação criptografada com API
+
+
+📊 RECURSOS DISPONÍVEIS
+────────────────────────────────────────────────────────────────────────
+✓ Login seguro com CPF/CNPJ
+✓ Visualização de dados do cliente
+✓ Informações do contrato
+✓ Lista de faturas
+✓ Segunda via de boleto
+✓ Design responsivo (mobile-friendly)
+✓ Interface moderna e intuitiva
+
+
+🔮 PRÓXIMAS FUNCIONALIDADES
+────────────────────────────────────────────────────────────────────────
+Você pode adicionar:
+  - Histórico de pagamentos
+  - Suporte técnico / Chat
+  - Mudança de plano
+  - Atualização de dados
+  - Notificações por email/SMS
+  - Downloads (apps, manuais, etc)
+
+
+💡 DICAS
+────────────────────────────────────────────────────────────────────────
+• Teste primeiro com seu próprio CPF
+• Configure senhas simples para clientes iniciarem
+• Oriente os clientes a trocarem a senha depois
+• Mantenha backup dos arquivos
+• Use HTTPS sempre em produção
+• Monitore os logs de erro do PHP
+
+
+📧 SUPORTE TÉCNICO
+────────────────────────────────────────────────────────────────────────
+Para dúvidas sobre:
+
+SISTEMA DO PORTAL:
+  → Veja: README.md
+  → Veja: INICIO-RAPIDO.md
+
+API DO SGP:
+  → Veja: API-DOCS.md
+  → Acesse: https://bookstack.sgp.net.br
+  → Contato: TSMX (https://www.tsmx.net.br)
+
+
+═══════════════════════════════════════════════════════════════════════
+  Desenvolvido com ❤️ para Provedores de Internet
+  Versão 1.0 - Fevereiro 2026
+═══════════════════════════════════════════════════════════════════════

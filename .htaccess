@@ -1,0 +1,13 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloqueia acesso direto a diretorios sensiveis fora do app publico.
+    RewriteRule ^(tools|backups|data)(/|$) - [F,L]
+</IfModule>
+
+<FilesMatch "(^\.env$|^\.git|composer\.(json|lock)$|package(-lock)?\.json$|\.sql$|\.sh$|\.bak$|\.backup$|\.log$)">
+    Require all denied
+</FilesMatch>
+
